@@ -18,14 +18,14 @@ ORDER BY sub_category, image_group, has_video;
 --yếu tố brand
 SELECT 
     sub_category,
-    is_brand,
+    is_branded,
     COUNT(*) FILTER (WHERE quantity_sold > 0) AS sold_products,
     COUNT(*) FILTER (WHERE quantity_sold = 0) AS unsold_products,
     ROUND(100.0 * COUNT(*) FILTER (WHERE quantity_sold > 0) / COUNT(*), 2) AS sold_percent,
     ROUND(AVG(price)::numeric, 2) AS avg_price
 FROM products_all
-GROUP BY sub_category, is_brand
-ORDER BY sub_category, is_brand;
+GROUP BY sub_category, is_branded
+ORDER BY sub_category, is_branded;
 
 --yếu tố seller 
 SELECT 
